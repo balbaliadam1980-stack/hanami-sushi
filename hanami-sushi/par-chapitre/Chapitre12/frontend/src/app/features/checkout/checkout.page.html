@@ -1,0 +1,109 @@
+<!--
+  @file checkout.page.html
+  @description Gabarit de la page de commande.
+  @author Adam Foued Balbali
+  @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+-->
+<section class="container">
+  <h1 class="page-title">Finaliser ma commande</h1>
+
+  @if (cart.isEmpty()) {
+    <p class="empty-state">Votre panier est vide. <a routerLink="/carte">Voir la carte</a></p>
+  } @else {
+    <form [formRoot]="checkoutForm" class="layout" novalidate>
+      <div class="steps">
+        <!-- Étape 1 : mode de réception -->
+        <fieldset class="card-panel">
+          <legend>1. Mode de réception</legend>
+          <div class="modes">
+            <label class="mode" [class.selected]="isDelivery()">
+              <input type="radio" value="DELIVERY" [formField]="checkoutForm.deliveryMode" />
+              🛵 <strong>Livraison</strong><small>45 min environ</small>
+            </label>
+            <label class="mode" [class.selected]="!isDelivery()">
+              <input type="radio" value="PICKUP" [formField]="checkoutForm.deliveryMode" />
+              🏮 <strong>Retrait en boutique</strong><small>Gratuit</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Étape 2 : adresse (seulement en livraison) -->
+        @if (isDelivery()) {
+          <fieldset class="card-panel">
+            <legend>2. Adresse de livraison</legend>
+            <div class="field">
+              <label for="street">Adresse</label>
+              <input id="street" class="input" autocomplete="street-address" [formField]="checkoutForm.street" />
+              <hs-field-errors [state]="checkoutForm.street()" />
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="postalCode">Code postal</label>
+                <input id="postalCode" class="input" inputmode="numeric" autocomplete="postal-code"
+                       [formField]="checkoutForm.postalCode" />
+                <hs-field-errors [state]="checkoutForm.postalCode()" />
+              </div>
+              <div class="field">
+                <label for="city">Ville</label>
+                <input id="city" class="input" autocomplete="address-level2" [formField]="checkoutForm.city" />
+                <hs-field-errors [state]="checkoutForm.city()" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="instructions">Instructions (digicode, étage…)</label>
+              <input id="instructions" class="input" [formField]="checkoutForm.instructions" />
+            </div>
+          </fieldset>
+        }
+
+        <!-- Étape 3 : créneau et contact -->
+        <fieldset class="card-panel">
+          <legend>{{ isDelivery() ? '3' : '2' }}. Créneau et contact</legend>
+          <div class="row">
+            <div class="field">
+              <label for="slot">Heure souhaitée (aujourd'hui)</label>
+              <select id="slot" class="input" [formField]="checkoutForm.slot">
+                <option value="">— Choisir —</option>
+                @for (s of slots; track s) { <option [value]="s">{{ s }}</option> }
+              </select>
+              @if (slots.length === 0) {
+                <small class="muted">Plus aucun créneau aujourd'hui, revenez demain !</small>
+              }
+              <hs-field-errors [state]="checkoutForm.slot()" />
+            </div>
+            <div class="field">
+              <label for="phone">Téléphone</label>
+              <input id="phone" class="input" type="tel" autocomplete="tel" [formField]="checkoutForm.phone" />
+              <hs-field-errors [state]="checkoutForm.phone()" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="note">Remarque pour la cuisine</label>
+            <textarea id="note" class="input" rows="2" [formField]="checkoutForm.note"></textarea>
+            <hs-field-errors [state]="checkoutForm.note()" />
+          </div>
+          <label class="check">
+            <input type="checkbox" [formField]="checkoutForm.acceptTerms" />
+            J'accepte les <a routerLink="/mentions-legales" target="_blank">conditions générales de vente</a>.
+          </label>
+          <hs-field-errors [state]="checkoutForm.acceptTerms()" />
+        </fieldset>
+      </div>
+      <!-- Récapitulatif -->
+      <aside class="card-panel summary">
+        <h2>Votre commande</h2>
+        <ul>
+          @for (l of cart.lines(); track l.productId) {
+            <li><span>{{ l.quantity }} × {{ l.name }}</span><span>{{ l.unitPriceCents * l.quantity | euro }}</span></li>
+          }
+        </ul>
+        <p class="line"><span>Livraison</span><span>{{ deliveryFee() === 0 ? 'Offerte' : (deliveryFee() | euro) }}</span></p>
+        <p class="line total"><span>Total TTC</span><span>{{ total() | euro }}</span></p>
+        <button class="btn btn-primary btn-block btn-lg" [disabled]="checkoutForm().submitting()">
+          @if (checkoutForm().submitting()) { Envoi en cours… } @else { Payer {{ total() | euro }} }
+        </button>
+        <p class="secure">🔒 Paiement sécurisé par Stripe</p>
+      </aside>
+    </form>
+  }
+</section>

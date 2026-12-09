@@ -1,0 +1,25 @@
+name: Question de lecteur
+description: Le projet ne démarre pas, ou un passage n'est pas clair
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: input
+    id: chapitre
+    attributes:
+      label: Chapitre concerné
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Votre question ou le problème rencontré
+    validations:
+      required: true
+  - type: textarea
+    id: erreur
+    attributes:
+      label: Message d'erreur complet
+      render: shell
+  - type: input
+    id: environnement
+    attributes:
+      label: Système et versions
+      placeholder: "ex. Windows 11, Node 24.1.0, Angular CLI 22.1.0"

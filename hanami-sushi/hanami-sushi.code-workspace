@@ -1,0 +1,12 @@
+{
+  // Espace de travail multi-racines : chaque dossier apparaît séparément dans l'explorateur
+  "folders": [
+    { "name": "🍣 Racine", "path": "." },
+    { "name": "🅰️ Front-end Angular", "path": "frontend" },
+    { "name": "🟢 API Node.js", "path": "backend" },
+    { "name": "🐘 Base PostgreSQL", "path": "database" }
+  ],
+  "settings": {
+    "files.exclude": { "frontend": true, "backend": true, "database": true }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "Composant Angular 22 (signaux)": {
+    "prefix": "hs-component",
+    "scope": "typescript",
+    "body": [
+      "import { Component, input } from '@angular/core';",
+      "",
+      "@Component({",
+      "  selector: 'hs-${1:nom}',",
+      "  template: `",
+      "    $0",
+      "  `,",
+      "})",
+      "export class ${2:Nom} {",
+      "  readonly ${3:valeur} = input.required<${4:string}>();",
+      "}"
+    ],
+    "description": "Composant autonome avec une entrée signal"
+  },
+  "Service @Service avec ressource": {
+    "prefix": "hs-service",
+    "scope": "typescript",
+    "body": [
+      "import { httpResource } from '@angular/common/http';",
+      "import { Service } from '@angular/core';",
+      "",
+      "@Service()",
+      "export class ${1:Nom}Service {",
+      "  readonly ${2:items} = httpResource<${3:unknown}[]>(() => '/api/${4:route}', { defaultValue: [] });",
+      "}"
+    ],
+    "description": "Service racine exposant une httpResource"
+  },
+  "Bloc @for avec @empty": {
+    "prefix": "hs-for",
+    "scope": "html",
+    "body": ["@for (${1:item} of ${2:items}(); track ${1:item}.id) {", "  $0", "} @empty {", "  <p>Aucun élément.</p>", "}"]
+  }
+}

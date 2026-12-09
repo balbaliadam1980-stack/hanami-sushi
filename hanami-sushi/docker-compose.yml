@@ -1,0 +1,58 @@
+# @file docker-compose.yml
+# @description Pile complète de production.
+# @author Adam Foued Balbali
+# @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+
+# Hanami Sushi — pile complète : PostgreSQL + API + SSR Angular + Nginx
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hanami
+      POSTGRES_USER: hanami
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Définissez DB_PASSWORD dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro   # schéma + données au 1er démarrage
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hanami -d hanami"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://hanami:${DB_PASSWORD}@db:5432/hanami
+      JWT_SECRET: ${JWT_SECRET:?Définissez JWT_SECRET}
+      CORS_ORIGIN: https://${DOMAIN}
+      FRONTEND_URL: https://${DOMAIN}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      API_INTERNAL_URL: http://api:3000     # appels API du rendu serveur par le réseau interne
+      # Noms d'hôte acceptés par le serveur SSR (protection SSRF d'Angular) ;
+      # « localhost » est déjà autorisé dans angular.json.
+      NG_ALLOWED_HOSTS: ${DOMAIN:-localhost},www.${DOMAIN:-localhost},localhost
+
+  nginx:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    depends_on: [web, api]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certbot/conf:/etc/letsencrypt:ro
+      - ./deploy/certbot/www:/var/www/certbot:ro
+
+volumes:
+  pgdata:

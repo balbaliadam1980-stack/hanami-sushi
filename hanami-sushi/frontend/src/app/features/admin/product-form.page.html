@@ -1,0 +1,79 @@
+<!--
+  @file product-form.page.html
+  @description Gabarit du formulaire produit du back-office.
+  @author Adam Foued Balbali
+  @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+-->
+<h1>{{ slug() ? 'Modifier le produit' : 'Nouveau produit' }}</h1>
+
+<form [formRoot]="productForm" class="card-panel" novalidate>
+  <div class="grid2">
+    <div class="field">
+      <label for="name">Nom</label>
+      <input id="name" class="input" [formField]="productForm.name" (blur)="suggestSlug()" />
+      <hs-field-errors [state]="productForm.name()" />
+    </div>
+    <div class="field">
+      <label for="slug">Identifiant d'URL (slug)</label>
+      <input id="slug" class="input" [formField]="productForm.slug" />
+      <hs-field-errors [state]="productForm.slug()" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="description">Description</label>
+    <textarea id="description" class="input" rows="3" [formField]="productForm.description"></textarea>
+  </div>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="category">Catégorie</label>
+      <select id="category" class="input" [formField]="productForm.categoryId">
+        @for (c of categories.value(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+      </select>
+    </div>
+    <div class="field">
+      <label for="price">Prix (en centimes)</label>
+      <input id="price" type="number" class="input" [formField]="productForm.priceCents" />
+      <hs-field-errors [state]="productForm.priceCents()" />
+    </div>
+    <div class="field">
+      <label for="pieces">Nombre de pièces</label>
+      <input id="pieces" type="number" class="input" [formField]="productForm.pieces" />
+    </div>
+    <div class="field">
+      <label for="stock">Stock du jour</label>
+      <input id="stock" type="number" class="input" [formField]="productForm.stock" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="image">URL de l'image</label>
+    <input id="image" class="input" [formField]="productForm.imageUrl" placeholder="/images/products/....webp" />
+  </div>
+
+  <fieldset class="field">
+    <legend>Caractéristiques</legend>
+    <label><input type="checkbox" [formField]="productForm.isVegetarian" /> Végétarien</label>
+    <label><input type="checkbox" [formField]="productForm.isSpicy" /> Épicé</label>
+    <label><input type="checkbox" [formField]="productForm.isAvailable" /> Disponible à la vente</label>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Allergènes</legend>
+    <div class="allergens">
+      @for (a of allergens.value(); track a.code) {
+        <label>
+          <input type="checkbox" [checked]="productForm.allergens().value().includes(a.code)"
+                 (change)="toggleAllergen(a.code, $any($event.target).checked)" />
+          {{ a.label }}
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <div class="bar">
+    <a routerLink="/admin/produits" class="btn btn-ghost">Annuler</a>
+    <button class="btn btn-primary" [disabled]="productForm().submitting()">Enregistrer</button>
+  </div>
+</form>

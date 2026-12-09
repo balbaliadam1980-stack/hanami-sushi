@@ -1,0 +1,24 @@
+/// @file product-card.scss
+/// @description Styles de la carte produit.
+/// @author Adam Foued Balbali
+/// @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+
+.card {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--hs-surface); border-radius: var(--hs-radius-lg);
+  box-shadow: var(--hs-shadow-sm); overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+  &:hover { transform: translateY(-3px); box-shadow: var(--hs-shadow-md); }
+}
+.media { position: relative; display: block; aspect-ratio: 4 / 3; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.badges { position: absolute; top: .6rem; left: .6rem; display: flex; gap: .3rem; }
+.badge { font-size: .7rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; color: #fff; }
+.veg   { background: var(--hs-matcha); }
+.spicy { background: var(--hs-primary); }
+.new   { background: var(--hs-ink); }
+.body  { display: flex; flex-direction: column; gap: .3rem; padding: 1rem; flex: 1; }
+h3 { font-size: 1.05rem; margin: 0; a { color: inherit; text-decoration: none; } }
+.pieces { color: var(--hs-muted); font-size: .85rem; margin: 0; }
+.footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+.price { font-size: 1.1rem; color: var(--hs-primary); }

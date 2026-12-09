@@ -1,0 +1,62 @@
+# @file api.http
+# @description Requêtes de test de l'API pour l'extension REST Client.
+# @author Adam Foued Balbali
+# @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+
+### =====================================================================
+###  Hanami Sushi — requêtes de test (extension REST Client de VS Code)
+###  Cliquez sur « Send Request » au-dessus de chaque requête.
+###  Environnement : Ctrl+Alt+E (local / production)
+### =====================================================================
+
+### Santé de l'API
+GET {{baseUrl}}/health
+
+### Catégories
+GET {{baseUrl}}/categories
+
+### Produits : makis triés par prix
+GET {{baseUrl}}/products?category=makis&sort=price_asc
+
+### Recherche plein texte
+GET {{baseUrl}}/products?q=saumon avocat
+
+### Flux temps réel des changements du catalogue (laisser ouvert, puis modifier un produit)
+GET {{baseUrl}}/catalog/events
+Accept: text/event-stream
+
+### Fiche produit
+GET {{baseUrl}}/products/dragon-roll
+
+### Connexion (le jeton est mémorisé sous le nom « login »)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "client@exemple.fr", "password": "Client#2026" }
+
+### Mon profil
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{login.response.body.token}}
+
+### Création d'une commande en retrait (remplacez l'UUID et la date)
+POST {{baseUrl}}/orders
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "items": [{ "productId": "00000000-0000-0000-0000-000000000000", "quantity": 1 }],
+  "deliveryMode": "PICKUP",
+  "slotStart": "2026-11-03T19:30:00+01:00"
+}
+
+### Erreur attendue : livraison sans adresse (400)
+POST {{baseUrl}}/orders
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "items": [], "deliveryMode": "DELIVERY", "slotStart": "2026-11-03T19:30:00+01:00" }
+
+### Mes commandes
+GET {{baseUrl}}/orders
+Authorization: Bearer {{login.response.body.token}}

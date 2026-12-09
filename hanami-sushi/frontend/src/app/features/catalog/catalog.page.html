@@ -1,0 +1,75 @@
+<!--
+  @file catalog.page.html
+  @description Gabarit de la page de la carte.
+  @author Adam Foued Balbali
+  @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+-->
+<section class="container catalog">
+  <aside class="filters" aria-label="Filtres">
+    <h2>Catégories</h2>
+    <ul>
+      <li>
+        <button type="button" [class.active]="!categorie()" (click)="selectCategory(null)">
+          Toute la carte
+        </button>
+      </li>
+      @for (c of categories.value(); track c.id) {
+        <li>
+          <button type="button" [class.active]="categorie() === c.slug"
+                  (click)="selectCategory(c.slug)">{{ c.name }}</button>
+        </li>
+      }
+    </ul>
+
+    <label class="check">
+      <input type="checkbox" [checked]="vegetarian()"
+             (change)="vegetarian.set($any($event.target).checked)" />
+      Végétarien uniquement
+    </label>
+  </aside>
+
+  <div class="results">
+    <header class="toolbar">
+      <h1>{{ title() }}</h1>
+      <input type="search" class="input" placeholder="Rechercher un sushi, un ingrédient…"
+             aria-label="Rechercher" [value]="search()"
+             (input)="search.set($any($event.target).value)" />
+      <select class="input" aria-label="Trier" [value]="sort()"
+              (change)="sort.set($any($event.target).value)">
+        <option value="name">Nom (A → Z)</option>
+        <option value="price_asc">Prix croissant</option>
+        <option value="price_desc">Prix décroissant</option>
+      </select>
+    </header>
+
+    @switch (products.status()) {
+      @case ('loading')
+      @case ('reloading') {
+        <div class="grid">
+          @for (i of [1, 2, 3, 4, 5, 6]; track i) { <div class="skeleton card-skeleton"></div> }
+        </div>
+      }
+      @case ('error') {
+        <div class="alert alert-error">
+          Impossible de charger la carte.
+          <button class="btn btn-sm" type="button" (click)="products.reload()">Réessayer</button>
+        </div>
+      }
+      @default {
+        @if (products.value().length === 0) {
+          <div class="empty-state">
+            <p>Aucun produit ne correspond à votre recherche.</p>
+            <button class="btn btn-ghost" type="button" (click)="resetFilters()">Réinitialiser les filtres</button>
+          </div>
+        } @else {
+          <p class="muted">{{ products.value().length }} produit(s)</p>
+          <div class="grid">
+            @for (p of products.value(); track p.id; let i = $index) {
+              <hs-product-card [product]="p" [priority]="i < 3" />
+            }
+          </div>
+        }
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,33 @@
+name: Erratum
+description: Signaler une erreur dans le livre ou dans le code
+title: "[Erratum] "
+labels: ["erratum"]
+body:
+  - type: input
+    id: chapitre
+    attributes:
+      label: Chapitre
+      placeholder: "ex. Chapitre 7 — Signal Forms"
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page ou emplacement Kindle
+      placeholder: "ex. p. 142 (broché) ou empl. 2310 (Kindle)"
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format du livre
+      options: ["Broché", "Kindle", "Autre"]
+  - type: textarea
+    id: erreur
+    attributes:
+      label: Ce qui est écrit
+      description: Copiez le passage ou le code concerné.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction proposée

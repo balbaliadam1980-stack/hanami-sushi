@@ -1,0 +1,42 @@
+{
+  // ----- Édition -----
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": { "source.organizeImports": "explicit", "source.fixAll.eslint": "explicit" },
+  "editor.rulers": [100],
+  "editor.bracketPairColorization.enabled": true,
+  "editor.linkedEditing": true,
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+
+  // ----- TypeScript / Angular -----
+  "typescript.tsdk": "frontend/node_modules/typescript/lib",
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "angular.enable-strict-mode-prompt": false,
+
+  // ----- Explorateur : regrouper les fichiers d'un composant -----
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "*.ts": "${capture}.html, ${capture}.scss, ${capture}.spec.ts",
+    "package.json": "package-lock.json, .npmrc",
+    "tsconfig.json": "tsconfig.*.json",
+    ".env.example": ".env"
+  },
+  "files.exclude": { "**/.angular": true, "**/dist": true, "**/out-tsc": true },
+  "search.exclude": { "**/node_modules": true, "**/playwright-report": true },
+
+  // ----- Correcteur orthographique (textes de l'interface en français) -----
+  "cSpell.language": "fr,en",
+  "cSpell.words": ["Hanami", "maki", "makis", "nigiri", "sashimi", "poke", "edamame", "mochi", "signaux", "zoneless"],
+
+  // ----- Tests -----
+  "vitest.workspaceConfig": "backend/vitest.config.ts",
+  "playwright.reuseBrowser": true,
+
+  // ----- Client REST : variables d'environnement -----
+  "rest-client.environmentVariables": {
+    "local": { "baseUrl": "http://localhost:3000/api" },
+    "production": { "baseUrl": "https://hanami-sushi.fr/api" }
+  }
+}

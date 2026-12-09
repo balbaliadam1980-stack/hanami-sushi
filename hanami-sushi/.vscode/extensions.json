@@ -1,0 +1,21 @@
+{
+  // Extensions recommandées : VS Code propose de les installer à l'ouverture du projet
+  "recommendations": [
+    "angular.ng-template",              // Angular Language Service
+    "dbaeumer.vscode-eslint",           // ESLint
+    "esbenp.prettier-vscode",           // Prettier
+    "vitest.explorer",                  // Vitest : explorateur de tests
+    "ms-playwright.playwright",         // Playwright Test
+    "ms-ossdata.vscode-pgsql",          // PostgreSQL (Microsoft)
+    "humao.rest-client",                // Requêtes HTTP depuis un fichier .http
+    "ms-azuretools.vscode-containers",  // Conteneurs Docker
+    "figma.figma-vscode-extension",     // Figma : maquettes et mode Dev
+    "stripe.vscode-stripe",             // Stripe : CLI, webhooks, journaux
+    "redhat.vscode-yaml",               // YAML (Compose, GitHub Actions)
+    "github.vscode-github-actions",     // GitHub Actions
+    "eamodio.gitlens",                  // Historique Git enrichi
+    "usernamehw.errorlens",             // Erreurs affichées dans la ligne
+    "streetsidesoftware.code-spell-checker-french", // Correcteur orthographique français
+    "editorconfig.editorconfig"         // Respect de .editorconfig
+  ]
+}

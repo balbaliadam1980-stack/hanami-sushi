@@ -1,0 +1,24 @@
+/// @file cart.page.scss
+/// @description Styles de la page du panier.
+/// @author Adam Foued Balbali
+/// @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+
+.layout { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; align-items: start; }
+.lines { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.line { display: grid; grid-template-columns: 80px 1fr auto 90px 32px; gap: 1rem; align-items: center;
+        background: var(--hs-surface); padding: .8rem; border-radius: var(--hs-radius-lg);
+        box-shadow: var(--hs-shadow-sm);
+        img { border-radius: var(--hs-radius); object-fit: cover; }
+        .name { color: var(--hs-ink); font-weight: 600; text-decoration: none; }
+        strong { text-align: right; } }
+.remove { border: 0; background: none; cursor: pointer; color: var(--hs-muted); font-size: 1rem; }
+.summary { position: sticky; top: 90px;
+  dl { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+  dd { margin: 0; text-align: right; }
+  .total { font-size: 1.2rem; font-weight: 700; border-top: 1px solid var(--hs-border); padding-top: .5rem; }
+  .hint { color: var(--hs-matcha); font-weight: 500; } }
+.disabled { pointer-events: none; opacity: .5; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .line { grid-template-columns: 60px 1fr auto; strong, .remove { grid-column: span 1; } }
+}
