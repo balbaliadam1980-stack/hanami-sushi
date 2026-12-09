@@ -1,0 +1,39 @@
+/// @file _tokens.scss
+/// @description Variables CSS des jetons de design.
+/// @author Adam Foued Balbali
+/// @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+
+// =====================================================================
+//  Design tokens — générés depuis les « Variables » Figma (design/tokens.json)
+// =====================================================================
+:root {
+  // Couleurs de marque
+  --hs-primary: #b5302a;        // rouge torii
+  --hs-primary-600: #9a2620;
+  --hs-primary-50: #fbecea;
+  --hs-ink: #1f1b1a;            // encre sumi
+  --hs-matcha: #4f7a3a;         // vert matcha
+  --hs-rice: #faf7f2;           // blanc riz
+  --hs-warning: #9a6200;
+  --hs-warning-bg: #fff3d6;
+  --hs-focus: #3b82f6;
+
+  // Surfaces et textes
+  --hs-surface: #ffffff;
+  --hs-surface-2: #f2eee8;
+  --hs-border: #e4ddd3;
+  --hs-muted: #6d6560;
+
+  // Typographie
+  --hs-font-body: 'Inter', system-ui, sans-serif;
+  --hs-font-display: 'Shippori Mincho', Georgia, serif;
+
+  // Rayons, ombres, espacements
+  --hs-radius: 8px;
+  --hs-radius-lg: 14px;
+  --hs-radius-xl: 24px;
+  --hs-shadow-sm: 0 1px 3px rgb(31 27 26 / .08);
+  --hs-shadow-md: 0 8px 24px rgb(31 27 26 / .12);
+  --hs-shadow-lg: 0 20px 50px rgb(31 27 26 / .18);
+  --hs-space: 8px;
+}

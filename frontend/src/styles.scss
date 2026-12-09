@@ -1,0 +1,76 @@
+/// @file styles.scss
+/// @description Styles globaux du site.
+/// @author Adam Foued Balbali
+/// @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+
+@use 'styles/tokens';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--hs-font-body); color: var(--hs-ink);
+  background: var(--hs-rice); line-height: 1.55; -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--hs-primary); }
+:focus-visible { outline: 3px solid var(--hs-focus); outline-offset: 2px; }
+
+.container { width: min(1180px, 92vw); margin-inline: auto; }
+.narrow { width: min(560px, 92vw); padding-top: 3rem; }
+.page-title, .section-title { font-family: var(--hs-font-display); }
+.page-title { font-size: 2.2rem; margin: 2rem 0 1.5rem; }
+.section-title { font-size: 1.7rem; margin: 3rem 0 1.2rem; }
+.muted { color: var(--hs-muted); }
+.big { font-size: 3rem; margin: 0; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.4rem; }
+
+// ----- Boutons -----
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  padding: .7rem 1.3rem; border-radius: 999px; border: 1px solid transparent;
+  font: 600 .95rem var(--hs-font-body); cursor: pointer; text-decoration: none;
+  transition: background .15s, transform .1s; background: var(--hs-surface-2); color: var(--hs-ink);
+  &:active { transform: scale(.98); }
+  &:disabled { opacity: .55; cursor: not-allowed; }
+}
+.btn-primary { background: var(--hs-primary); color: #fff; &:hover:not(:disabled) { background: var(--hs-primary-600); } }
+.btn-ghost { background: transparent; border-color: var(--hs-border); color: var(--hs-ink); }
+.btn-sm { padding: .35rem .8rem; font-size: .85rem; }
+.btn-lg { padding: .9rem 1.6rem; font-size: 1.05rem; }
+.btn-block { width: 100%; margin-top: .6rem; }
+
+// ----- Formulaires -----
+.input {
+  width: 100%; padding: .65rem .85rem; border: 1px solid var(--hs-border); border-radius: var(--hs-radius);
+  font: inherit; background: #fff;
+  &:focus { border-color: var(--hs-primary); outline: none; box-shadow: 0 0 0 3px var(--hs-primary-50); }
+  &.ng-invalid.ng-touched { border-color: var(--hs-primary); }
+}
+.card-panel { background: var(--hs-surface); border-radius: var(--hs-radius-lg); padding: 1.5rem; box-shadow: var(--hs-shadow-sm); }
+.auth-card { h1 { font-family: var(--hs-font-display); margin-top: 0; } .field { margin-bottom: 1rem; }
+             label { display: block; font-weight: 500; margin-bottom: .3rem; }
+             .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+             .switch { text-align: center; margin-top: 1rem; } }
+
+// ----- Alertes, tableaux, états -----
+.alert { padding: .8rem 1rem; border-radius: var(--hs-radius); }
+.alert-error { background: var(--hs-primary-50); color: var(--hs-primary-600); }
+.empty-state { text-align: center; padding: 3rem 1rem; }
+.table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--hs-radius-lg); overflow: hidden;
+  th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--hs-border); }
+  th { background: var(--hs-surface-2); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; } }
+.skeleton { border-radius: var(--hs-radius-lg);
+  background: linear-gradient(90deg, #eee8e0 25%, #f6f2ec 50%, #eee8e0 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.skip-link { position: absolute; left: -999px; &:focus { left: 1rem; top: 1rem; z-index: 999;
+  background: #fff; padding: .5rem 1rem; } }
+
+// Transitions de vues natives (withViewTransitions)
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::view-transition-group(*) { animation: none !important; transition: none !important; }
+}

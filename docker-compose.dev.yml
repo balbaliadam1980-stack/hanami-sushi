@@ -1,0 +1,12 @@
+# @file docker-compose.dev.yml
+# @description Surcharge Docker Compose pour le développement.
+# @author Adam Foued Balbali
+# @copyright 2026 Adam Foued Balbali — projet Hanami Sushi du livre « Angular 22 par la pratique »
+
+# Surcharge pour le développement local : expose PostgreSQL sur le port 5432
+# de la machine afin que l'API lancée depuis VS Code puisse s'y connecter.
+# Utilisation : docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
+services:
+  db:
+    ports:
+      - "5432:5432"

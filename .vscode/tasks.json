@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Base : démarrer PostgreSQL (Docker)",
+      "type": "shell",
+      "command": "docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db",
+      "problemMatcher": []
+    },
+    {
+      "label": "API : npm run dev",
+      "type": "npm",
+      "script": "dev",
+      "path": "backend",
+      "isBackground": true,
+      "problemMatcher": { "owner": "node", "pattern": { "regexp": "^$" },
+        "background": { "activeBegins": true, "beginsPattern": ".", "endsPattern": "API Hanami Sushi démarrée" } }
+    },
+    {
+      "label": "Front-end : ng serve",
+      "type": "npm",
+      "script": "start",
+      "path": "frontend",
+      "isBackground": true,
+      "problemMatcher": { "owner": "typescript", "pattern": "$tsc",
+        "background": { "activeBegins": true, "beginsPattern": "Building", "endsPattern": "Local:|Application bundle generation complete" } }
+    },
+    {
+      "label": "Démarrer tout le projet",
+      "dependsOn": ["Base : démarrer PostgreSQL (Docker)", "API : npm run dev", "Front-end : ng serve"],
+      "dependsOrder": "sequence",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests : tout exécuter",
+      "type": "shell",
+      "command": "npm --prefix backend test && npm --prefix frontend test -- --watch=false",
+      // PowerShell 5.1 (Windows) ne connaît pas && et retire le « -- » : on passe par cmd.exe
+      "windows": { "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } } },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
